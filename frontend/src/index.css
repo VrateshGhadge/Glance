@@ -1,1 +1,117 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: Inter;
+  src: url("./assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@keyframes calendar-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@theme inline {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-canvas: var(--bg);
+  --color-panel: var(--pn);
+  --color-frame: var(--bd);
+  --color-divider: var(--bd2);
+  --color-ink: var(--tx);
+  --color-muted: var(--mu);
+  --color-faint: var(--fa);
+  --color-warning: var(--am);
+  --color-critical: var(--rd);
+  --color-hover: var(--hv);
+}
+
+.dashboard {
+  color-scheme: dark;
+  --bg: #121213;
+  --pn: #171718;
+  --bd: #2a2a2d;
+  --bd2: #222225;
+  --tx: #ececee;
+  --mu: #a6a6ac;
+  --fa: #8a8a91;
+  --bar: #cfcfd4;
+  --am: #f5a524;
+  --rd: #ff6b61;
+  --hv: #1e1e20;
+  --grid: #26262a;
+}
+
+.dashboard[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafafa;
+  --pn: #fff;
+  --bd: #e2e2e6;
+  --bd2: #ececef;
+  --tx: #111113;
+  --mu: #55555d;
+  --fa: #6e6e76;
+  --bar: #2a2a2e;
+  --am: #b45309;
+  --rd: #c62828;
+  --hv: #f3f3f5;
+  --grid: #ececef;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-frame bg-panel;
+  }
+
+  .section-label {
+    @apply font-mono text-[11px] tracking-[.08em] text-faint uppercase;
+  }
+
+  .section-heading {
+    @apply mb-2.5 flex flex-wrap items-baseline justify-between gap-1.5;
+  }
+
+  .control {
+    @apply h-8 rounded-md border border-frame bg-panel px-2.5 text-ink;
+  }
+}
+
+.dashboard :is(button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--tx);
+  outline-offset: 1px;
+}
+
+/* Prestige's sky sweep. Dawn rises from below and dusk descends from above. */
+html[data-sky]::view-transition-old(root),
+html[data-sky]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-sky]::view-transition-new(root) {
+  mask-repeat: no-repeat;
+  mask-size: 100% 217.4%;
+  animation: prestige-sky 720ms cubic-bezier(.65, 0, .35, 1) both;
+}
+
+html[data-sky="dusk"]::view-transition-new(root) {
+  mask-image: linear-gradient(to bottom, #000 46%, transparent 54%);
+}
+
+html[data-sky="dawn"]::view-transition-new(root) {
+  mask-image: linear-gradient(to top, #000 46%, transparent 54%);
+  animation-direction: reverse;
+}
+
+@keyframes prestige-sky {
+  from { mask-position: 0 100%; }
+  to { mask-position: 0 0; }
+}

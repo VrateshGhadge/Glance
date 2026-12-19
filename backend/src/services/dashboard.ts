@@ -17,6 +17,11 @@ export function buildDashboard(dataset: ProcessedServiceUsage, filters: Dashboar
     overview: summarizeUsage(selectedRecords),
     services: summarizeByService(selectedRecords),
     dailySeries: summarizeByDay(selectedRecords),
+    serviceDailySeries: selectedRecords.map((record) => ({
+      service: record.service,
+      date: record.date,
+      ...summarizeUsage([record]),
+    })),
     insights: selectedDateRange ? detectInsights(selectedRecords, selectedDateRange) : [],
     dataQuality,
     datasetDateRange,

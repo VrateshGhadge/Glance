@@ -84,10 +84,13 @@ export interface DataQualityReport {
   missingServiceDates: { date: string; service: string }[];
 }
 
+export type DailyUsageStatistics = { date: string } & UsageStatistics;
+
 export interface DashboardResponse {
   overview: UsageStatistics;
   services: (ServiceInfo & UsageStatistics)[];
-  dailySeries: ({ date: string } & UsageStatistics)[];
+  dailySeries: DailyUsageStatistics[];
+  serviceDailySeries: (DailyUsageStatistics & { service: string })[];
   insights: OperationalInsight[];
   dataQuality: DataQualityReport;
   datasetDateRange: DateRange | null;

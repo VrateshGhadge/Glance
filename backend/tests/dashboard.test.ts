@@ -17,6 +17,8 @@ describe("dashboard", () => {
     expect(dashboard.overview).toMatchObject({ recordCount: 14, totalRequests: 3_169_750 });
     expect(dashboard.services).toMatchObject([{ service: "search", regions: ["ap-southeast-1"] }]);
     expect(dashboard.dailySeries.map(({ date }) => date)).toHaveLength(14);
+    expect(dashboard.serviceDailySeries).toHaveLength(14);
+    expect(dashboard.serviceDailySeries[0]).toMatchObject({ service: "search", date: "2026-10-17", recordCount: 1 });
     expect(dashboard.insights.map(({ service, metric }) => [service, metric])).toEqual([
       ["search", "error_rate"],
       ["search", "average_daily_p95_latency"],
@@ -39,6 +41,7 @@ describe("dashboard", () => {
 
     expect(dashboard.services).toEqual([]);
     expect(dashboard.dailySeries).toEqual([]);
+    expect(dashboard.serviceDailySeries).toEqual([]);
     expect(dashboard.insights).toEqual([]);
     expect(dashboard.overview).toMatchObject({ totalRequests: 0, errorRatePercent: null, averageDailyP95Ms: null });
     expect(buildDashboard(dataset, { startDate: "2026-11-01" }).selectedDateRange).toBeNull();

@@ -8,14 +8,26 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@radix-ui/react-popover": "^1.1.23",
+    "@radix-ui/react-slot": "^1.2.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.70.0",
+    "motion": "12.23.26",
     "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react-day-picker": "^9.14.0",
+    "react-dom": "19.2.7",
+    "react-is": "^19.2.7",
+    "recharts": "^3.8.0",
+    "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.7",
     "@vitejs/plugin-react": "5.2.0",
+    "agentation": "^3.1.2",
     "tailwindcss": "4.3.3",
     "vite": "7.3.8"
   }

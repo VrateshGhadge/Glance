@@ -1,6 +1,6 @@
 # Glance
 
-Glance is a service operations dashboard take-home. The current scaffold runs a React frontend and an Express API with a health endpoint.
+Glance is a service operations dashboard for reviewing daily traffic, errors, latency, and recorded infrastructure spend. It highlights services that meet the operational alert thresholds and shows how source data issues affect coverage.
 
 ## Run locally
 
@@ -17,9 +17,9 @@ Open the [frontend](http://127.0.0.1:5173/) or check the [proxied health endpoin
 
 | Path | Role |
 | --- | --- |
-| `frontend/` | React, Vite, and Tailwind CSS workspace |
+| `frontend/` | React, Vite, Tailwind CSS, shadcn/ui, and Recharts workspace |
 | `backend/` | Express workspace and the supplied dataset in `backend/data/` |
 | `shared/` | TypeScript types used across workspaces |
 | `design/` | Supplied dashboard mockup |
 
-Run `npm run build` to type-check both workspaces and build the frontend. See [AGENTS.md](AGENTS.md) for the assignment, development commands, and dataset audit.
+Run `npm run build` to type-check both workspaces and build the frontend. Run `npm test` to verify data handling and operational insights. See [AGENTS.md](AGENTS.md) for the assignment, development commands, and dataset audit.
