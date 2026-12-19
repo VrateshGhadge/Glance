@@ -12,3 +12,9 @@ export interface ServiceUsageRecord {
   /** Reported USD cost. The source includes a negative value. */
   cost_usd: number;
 }
+
+/** A validated service-day with a normalized service label and usable metrics. */
+export interface ProcessedServiceUsageRecord extends Omit<ServiceUsageRecord, "cost_usd"> {
+  /** USD cost eligible for recorded spend totals, or null if excluded. */
+  cost_usd: number | null;
+}
