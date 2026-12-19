@@ -18,3 +18,86 @@ export interface ProcessedServiceUsageRecord extends Omit<ServiceUsageRecord, "c
   /** USD cost eligible for recorded spend totals, or null if excluded. */
   cost_usd: number | null;
 }
+
+export interface DateRange {
+  startDate: string;
+  endDate: string;
+}
+
+export interface UsageStatistics {
+  recordCount: number;
+  totalRequests: number;
+  totalErrors: number;
+  errorRatePercent: number | null;
+  totalRecordedCostUsd: number;
+  recordedCostCount: number;
+  averageDailyP95Ms: number | null;
+  dailyP95Count: number;
+}
+
+export interface ServiceInfo {
+  service: string;
+  regions: string[];
+}
+
+export interface ServicesResponse {
+  services: ServiceInfo[];
+}
+
+export interface DashboardFilters {
+  service?: string;
+  startDate?: string;
+  endDate?: string;
+  search?: string;
+}
+
+export interface OperationalInsight {
+  service: string;
+  metric: "error_rate" | "average_daily_p95_latency" | "infrastructure_cost";
+  previousValue: number;
+  currentValue: number;
+  percentageChange: number;
+  explanation: string;
+}
+
+type AuditedRecord = Omit<ServiceUsageRecord, "p95_ms"> & { p95_ms?: number | null };
+
+export type ExcludedRecord =
+  | { row: number; record: unknown; reason: "invalid_record"; issues: { path: string; message: string }[] }
+  | { row: number; record: AuditedRecord; reason: "exact_duplicate"; duplicateOfRow: number }
+  | {
+      row: number;
+      record: AuditedRecord;
+      reason: "equivalent_service_date" | "conflicting_service_date";
+      retainedRow: number | null;
+    };
+
+export type DataWarning =
+  | { row: number; code: "normalized_service"; originalService: string; service: string }
+  | { row: number; code: "missing_p95"; date: string; service: string }
+  | { row: number; code: "negative_cost"; date: string; service: string; reportedCostUsd: number };
+
+export interface DataQualityReport {
+  sourceRecordCount: number;
+  excludedRecords: ExcludedRecord[];
+  warnings: DataWarning[];
+  missingServiceDates: { date: string; service: string }[];
+}
+
+export interface DashboardResponse {
+  overview: UsageStatistics;
+  services: (ServiceInfo & UsageStatistics)[];
+  dailySeries: ({ date: string } & UsageStatistics)[];
+  insights: OperationalInsight[];
+  dataQuality: DataQualityReport;
+  datasetDateRange: DateRange | null;
+  selectedDateRange: DateRange | null;
+}
+
+export interface ApiErrorResponse {
+  error: {
+    code: "INVALID_QUERY" | "NOT_FOUND" | "INTERNAL_ERROR";
+    message: string;
+    details?: { path: string; message: string }[];
+  };
+}

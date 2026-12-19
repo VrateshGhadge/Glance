@@ -1,15 +1,4 @@
-import type { ProcessedServiceUsageRecord } from "../../../shared/types.ts";
-
-export interface UsageStatistics {
-  recordCount: number;
-  totalRequests: number;
-  totalErrors: number;
-  errorRatePercent: number | null;
-  totalRecordedCostUsd: number;
-  recordedCostCount: number;
-  averageDailyP95Ms: number | null;
-  dailyP95Count: number;
-}
+import type { ProcessedServiceUsageRecord, UsageStatistics } from "../../../shared/types.ts";
 
 export function summarizeUsage(records: readonly ProcessedServiceUsageRecord[]): UsageStatistics {
   let totalRequests = 0;
@@ -45,14 +34,21 @@ export function summarizeUsage(records: readonly ProcessedServiceUsageRecord[]):
 }
 
 export function summarizeByService(records: readonly ProcessedServiceUsageRecord[]) {
-  return summarizeGroups(records, "service").map(({ key, stats }) => ({ service: key, ...stats }));
+  return groupRecords(records, "service").map(([service, group]) => ({
+    service,
+    regions: [...new Set(group.map(({ region }) => region))].sort(),
+    ...summarizeUsage(group),
+  }));
 }
 
 export function summarizeByDay(records: readonly ProcessedServiceUsageRecord[]) {
-  return summarizeGroups(records, "date").map(({ key, stats }) => ({ date: key, ...stats }));
+  return groupRecords(records, "date").map(([date, group]) => ({
+    date,
+    ...summarizeUsage(group),
+  }));
 }
 
-function summarizeGroups(
+export function groupRecords(
   records: readonly ProcessedServiceUsageRecord[],
   field: "service" | "date",
 ) {
@@ -64,7 +60,5 @@ function summarizeGroups(
     groups.set(key, group);
   }
 
-  return [...groups]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([key, group]) => ({ key, stats: summarizeUsage(group) }));
+  return [...groups].sort(([a], [b]) => a.localeCompare(b));
 }

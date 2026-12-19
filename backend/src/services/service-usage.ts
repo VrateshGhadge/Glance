@@ -1,5 +1,11 @@
 import { readFile } from "node:fs/promises";
-import type { ProcessedServiceUsageRecord } from "../../../shared/types.ts";
+import type {
+  DataQualityReport,
+  DataWarning,
+  DateRange,
+  ExcludedRecord,
+  ProcessedServiceUsageRecord,
+} from "../../../shared/types.ts";
 import {
   serviceUsageRecordSchema,
   serviceUsageRowsSchema,
@@ -12,27 +18,9 @@ type SourceRow = {
   service: string;
 };
 
-type ExcludedRecord =
-  | { row: number; record: unknown; reason: "invalid_record"; issues: { path: string; message: string }[] }
-  | { row: number; record: SourceUsageRecord; reason: "exact_duplicate"; duplicateOfRow: number }
-  | {
-      row: number;
-      record: SourceUsageRecord;
-      reason: "equivalent_service_date" | "conflicting_service_date";
-      retainedRow: number | null;
-    };
-
-type DataWarning =
-  | { row: number; code: "normalized_service"; originalService: string; service: string }
-  | { row: number; code: "missing_p95"; date: string; service: string }
-  | { row: number; code: "negative_cost"; date: string; service: string; reportedCostUsd: number };
-
-export interface ProcessedServiceUsage {
-  sourceRecordCount: number;
+export interface ProcessedServiceUsage extends DataQualityReport {
   records: ProcessedServiceUsageRecord[];
-  excludedRecords: ExcludedRecord[];
-  warnings: DataWarning[];
-  missingServiceDates: { date: string; service: string }[];
+  datasetDateRange: DateRange | null;
 }
 
 const datasetUrl = new URL("../../data/service-usage.json", import.meta.url);
@@ -112,12 +100,16 @@ export function processServiceUsage(input: unknown): ProcessedServiceUsage {
   }
 
   records.sort((a, b) => a.date.localeCompare(b.date) || a.service.localeCompare(b.service));
+  const sortedDates = [...dates].sort();
   return {
     sourceRecordCount: rows.length,
     records,
+    datasetDateRange: sortedDates.length > 0
+      ? { startDate: sortedDates[0], endDate: sortedDates[sortedDates.length - 1] }
+      : null,
     excludedRecords: excludedRecords.sort((a, b) => a.row - b.row),
     warnings: warnings.sort((a, b) => a.row - b.row),
-    missingServiceDates: findMissingServiceDates(records, [...dates].sort(), [...services].sort()),
+    missingServiceDates: findMissingServiceDates(records, sortedDates, [...services].sort()),
   };
 }
 
