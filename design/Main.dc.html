@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Service Operations Dashboard</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="900d5652-3150-4542-9d11-a71c2c937623" data-page="Main.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.root{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:13px;line-height:1.4;min-height:100%}
+.dark{--bg:#121213;--pn:#171718;--bd:#2a2a2d;--bd2:#222225;--tx:#ececee;--mu:#a6a6ac;--fa:#8a8a91;--bar:#cfcfd4;--am:#f5a524;--rd:#ff6b61;--hv:#1e1e20;--grid:#26262a}
+.light{--bg:#fafafa;--pn:#ffffff;--bd:#e2e2e6;--bd2:#ececef;--tx:#111113;--mu:#55555d;--fa:#6e6e76;--bar:#2a2a2e;--am:#b45309;--rd:#c62828;--hv:#f3f3f5;--grid:#ececef}
+.dark .ctl,.dark input{color-scheme:dark}
+.light .ctl,.light input{color-scheme:light}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.lb{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fa)}
+.pn{background:var(--pn);border:1px solid var(--bd);border-radius:8px}
+.ctl,.btn{height:32px;box-sizing:border-box;padding:0 10px;background:var(--pn);border:1px solid var(--bd);border-radius:6px;color:var(--tx);font:inherit;font-size:13px}
+.btn{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover,.seg:hover{background:var(--hv)}
+.ctl:focus-visible,.btn:focus-visible,.seg:focus-visible,.th:focus-visible,.dqb:focus-visible{outline:2px solid var(--tx);outline-offset:1px}
+.seg{height:28px;padding:0 12px;background:transparent;border:1px solid var(--bd);border-radius:6px;color:var(--mu);font:inherit;font-size:12px;cursor:pointer}
+.seg.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.t0{color:var(--mu)}.t1{color:var(--am)}.t2{color:var(--rd)}
+.d0{background:var(--fa)}.d1{background:var(--am)}.d2{background:var(--rd)}
+.b0{fill:var(--bar);opacity:.8}.b1{fill:var(--am)}.b2{fill:var(--rd)}
+.gl{stroke:var(--grid)}.av{stroke:var(--fa);stroke-dasharray:3 4}
+.sp0{stroke:var(--fa)}.sp1{stroke:var(--am)}.sp2{stroke:var(--rd)}
+.k0{fill:var(--fa);opacity:.7}
+.yl{position:absolute;left:-52px;width:44px;text-align:right;font-size:11px;color:var(--fa)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.tbl th{font-weight:400;text-align:left;padding:0 16px;height:36px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.tbl td{padding:10px 16px;border-bottom:1px solid var(--bd2);vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:var(--hv)}
+.tbl .r{text-align:right}
+.th{background:none;border:0;padding:0;color:var(--fa);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.th:hover{color:var(--tx)}
+.dqb{background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:0;text-align:left}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+</style>
+</helmet>
+<div class="root {{themeClass}}">
+<div style="max-width:1280px;margin:0 auto;padding:24px 32px 48px;display:flex;flex-direction:column;gap:24px">
+
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<div>
+<h1 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em">Service Operations Dashboard</h1>
+<div class="mono" style="color:var(--fa);font-size:12px;margin-top:4px">service-usage.json · Oct 1 – Oct 30, 2026 · 8 services · daily</div>
+</div>
+<button class="btn" onClick="{{toggleTheme}}" aria-label="Switch between dark and light theme">
+<sc-if value="{{isDark}}" hint-placeholder-val="{{true}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+<sc-if value="{{isLight}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>
+<span>{{themeLabel}}</span>
+</button>
+</header>
+
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<select class="ctl" aria-label="Filter by service" value="{{svc}}" onChange="{{setSvc}}" style="min-width:170px">
+<option value="all">All services (8)</option>
+<option value="auth-api">auth-api</option>
+<option value="payments-api">payments-api</option>
+<option value="search">search</option>
+<option value="notifications">notifications</option>
+<option value="reports">reports</option>
+<option value="media-resize">media-resize</option>
+<option value="web-gateway">web-gateway</option>
+<option value="ledger">ledger</option>
+</select>
+<div style="display:flex;align-items:center;gap:6px">
+<input class="ctl mono" type="date" aria-label="From date" min="2026-10-01" max="2026-10-30" value="{{fromVal}}" onChange="{{setFrom}}" style="font-size:12px">
+<span style="color:var(--fa)">→</span>
+<input class="ctl mono" type="date" aria-label="To date" min="2026-10-01" max="2026-10-30" value="{{toVal}}" onChange="{{setTo}}" style="font-size:12px">
+</div>
+<input class="ctl" type="search" aria-label="Search by service name" placeholder="Search service name…" value="{{q}}" onInput="{{setQ}}" style="flex:1;min-width:200px;max-width:320px">
+<button class="btn" onClick="{{reset}}">Reset</button>
+<span class="mono" style="color:var(--fa);font-size:12px;margin-left:auto">{{scopeText}}</span>
+</div>
+
+<section class="pn" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))" aria-label="Overview metrics">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="3">
+<div style="padding:16px 20px;border-right:1px solid var(--bd2);display:flex;flex-direction:column;gap:6px;min-width:0">
+<div class="lb">{{k.label}}</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+<div class="mono" style="font-size:26px;font-weight:500;letter-spacing:-.02em">{{k.value}}</div>
+<svg width="120" height="26" viewBox="0 0 120 26" aria-hidden="true"><sc-for list="{{k.bars}}" as="b" hint-placeholder-count="30"><rect class="k0" x="{{b.x}}" y="{{b.y}}" width="{{b.w}}" height="{{b.h}}"></rect></sc-for></svg>
+</div>
+<div class="mono {{k.cls}}" style="font-size:12px">{{k.trend}}</div>
+</div>
+</sc-for>
+</section>
+
+<section aria-label="Actionable insights">
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+<div class="lb">Needs attention · {{insCount}}</div>
+<div class="mono" style="font-size:11px;color:var(--fa)">{{insNote}}</div>
+</div>
+<div class="pn">
+<sc-if value="{{noIns}}" hint-placeholder-val="{{false}}"><div style="padding:16px 20px;color:var(--mu)">{{noInsText}}</div></sc-if>
+<sc-for list="{{insights}}" as="n" hint-placeholder-count="1">
+<div style="padding:16px 20px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-start;border-bottom:1px solid var(--bd2)">
+<div style="flex:0 0 170px">
+<div style="display:flex;align-items:center;gap:8px"><span class="dot {{n.dot}}"></span><span class="mono" style="font-size:14px;font-weight:500">{{n.name}}</span></div>
+<div class="mono" style="font-size:11px;color:var(--fa);margin-top:4px">{{n.region}}</div>
+<div class="mono {{n.dotTxt}}" style="font-size:12px;margin-top:6px">{{n.since}}</div>
+</div>
+<div style="flex:0 0 170px"><div class="lb">Error rate</div><div class="mono {{n.eCls}}" style="font-size:15px;margin-top:4px">{{n.eTxt}}</div><div class="mono {{n.eCls}}" style="font-size:12px">{{n.eX}}</div></div>
+<div style="flex:0 0 190px"><div class="lb">p95 latency</div><div class="mono {{n.pCls}}" style="font-size:15px;margin-top:4px">{{n.pTxt}}</div><div class="mono {{n.pCls}}" style="font-size:12px">{{n.pX}}</div></div>
+<div style="flex:1 1 280px;color:var(--mu);font-size:13px;line-height:1.55;max-width:520px">{{n.text}}</div>
+<button class="btn" onClick="{{n.inspect}}">Inspect</button>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="Performance chart" class="pn" style="padding:16px 20px 14px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="4"><button class="seg {{m.cls}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for>
+</div>
+<div class="mono" style="font-size:12px;color:var(--mu)">{{chartSummary}}</div>
+</div>
+<div style="position:relative;height:240px;margin:20px 0 0 52px" onMouseLeave="{{leave}}">
+<svg viewBox="0 0 1000 240" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="5"><line class="gl" x1="0" x2="1000" y1="{{t.y}}" y2="{{t.y}}" stroke-width="1" vector-effect="non-scaling-stroke"></line></sc-for>
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="30"><rect class="{{b.cls}}" x="{{b.x}}" y="{{b.y}}" width="{{b.w}}" height="{{b.h}}"></rect></sc-for>
+<sc-if value="{{hasAvg}}" hint-placeholder-val="{{true}}"><line class="av" x1="0" x2="1000" y1="{{avgY}}" y2="{{avgY}}" stroke-width="1" vector-effect="non-scaling-stroke"></line></sc-if>
+</svg>
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="5"><span class="mono yl" style="top:{{t.top}}">{{t.label}}</span></sc-for>
+<div style="position:absolute;inset:0;display:flex">
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="30"><div style="flex:1" onMouseEnter="{{c.enter}}"></div></sc-for>
+</div>
+<sc-if value="{{hasHover}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;top:0;bottom:0;left:{{hv.left}};width:1px;background:var(--fa);opacity:.5;pointer-events:none"></div>
+<div style="position:absolute;top:8px;left:{{hv.tipLeft}};transform:translateX(-50%);background:var(--pn);border:1px solid var(--bd);border-radius:6px;padding:10px 12px;min-width:190px;pointer-events:none;z-index:2">
+<div class="mono" style="font-size:12px;margin-bottom:6px">{{hv.date}}</div>
+<sc-for list="{{hv.rows}}" as="w" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:16px;font-size:12px;line-height:1.7"><span style="color:var(--mu)">{{w.k}}</span><span class="mono {{w.cls}}">{{w.v}}</span></div></sc-for>
+</div>
+</sc-if>
+</div>
+<div class="mono" style="display:flex;justify-content:space-between;margin:8px 0 0 52px;font-size:11px;color:var(--fa)">
+<sc-for list="{{xl}}" as="x" hint-placeholder-count="5"><span>{{x}}</span></sc-for>
+</div>
+</section>
+
+<section aria-label="Service breakdown">
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+<div class="lb">Service breakdown</div>
+<div class="mono" style="font-size:11px;color:var(--fa)">{{tblNote}}</div>
+</div>
+<div class="pn" style="overflow-x:auto">
+<table class="tbl" style="min-width:900px">
+<thead><tr>
+<th scope="col" style="width:20%"><button class="th" onClick="{{sName}}">Service {{aName}}</button></th>
+<th scope="col" style="width:12%"><button class="th" onClick="{{sRegion}}">Region {{aRegion}}</button></th>
+<th scope="col" class="r" style="width:12%"><button class="th" onClick="{{sReq}}">Requests {{aReq}}</button></th>
+<th scope="col" class="r" style="width:11%"><button class="th" onClick="{{sErr}}">Error rate {{aErr}}</button></th>
+<th scope="col" class="r" style="width:14%"><button class="th" onClick="{{sP95}}">Avg p95 {{aP95}}</button></th>
+<th scope="col" class="r" style="width:12%"><button class="th" onClick="{{sCost}}">Cost {{aCost}}</button></th>
+<th scope="col" style="width:19%"><button class="th" onClick="{{sTrend}}">Trend {{aTrend}}</button></th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<tr>
+<td><div class="mono" style="font-size:13px">{{r.name}}</div><div style="font-size:11px;color:var(--fa)">{{r.note}}</div></td>
+<td class="mono" style="color:var(--mu);font-size:12px">{{r.region}}</td>
+<td class="mono r">{{r.req}}</td>
+<td class="mono r {{r.eCls}}">{{r.err}}</td>
+<td class="mono r {{r.pCls}}">{{r.p95}}</td>
+<td class="mono r">{{r.cost}}</td>
+<td><div style="display:flex;align-items:center;gap:10px"><svg width="80" height="20" viewBox="0 0 80 20" aria-hidden="true"><path d="{{r.spark}}" class="{{r.spCls}}" fill="none" stroke-width="1.5"></path></svg><span class="mono {{r.tCls}}" style="font-size:12px">{{r.trend}}</span></div></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{noRows}}" hint-placeholder-val="{{false}}"><div style="padding:20px;color:var(--mu)">No services match the current filters.</div></sc-if>
+</div>
+</section>
+
+<section aria-label="Data quality" class="pn" style="padding:14px 20px">
+<button class="dqb" onClick="{{toggleDq}}" aria-expanded="{{dqOpen}}">
+<span class="lb">Data quality</span>
+<span class="mono" style="font-size:12px;color:var(--mu);flex:1">{{dqSummary}}</span>
+<span class="mono" style="color:var(--fa)">{{dqToggle}}</span>
+</button>
+<sc-if value="{{dqOpen}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:14px;border-top:1px solid var(--bd2)">
+<sc-for list="{{issues}}" as="i" hint-placeholder-count="5">
+<div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd2)"><span class="dot {{i.dot}}" style="margin-top:6px"></span><div><div style="font-weight:500">{{i.title}}</div><div style="color:var(--mu);font-size:12px;line-height:1.55;margin-top:2px">{{i.detail}}</div></div></div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"dark","options":["dark","light"]},"$preview":{"width":1440,"height":1780}}'>
+const SV=['auth-api','payments-api','search','notifications','reports','media-resize','web-gateway','ledger'];
+const RG=['ap-south-1','ap-south-1','ap-southeast-1','ap-south-1','eu-west-1','us-east-1','ap-south-1','ap-south-1'];
+// rows: day,serviceIndex(8 = "Payments-API" variant),requests,errors,p95_ms,cost_usd — straight from service-usage.json
+const RAW="1,0,179502,263,89,39.13;1,1,96720,434,193,98.34;1,2,283862,2192,225,136.74;1,3,371558,1097,62,32.34;1,4,11071,131,1020,48.59;1,5,57844,540,389,76.48;1,6,620311,483,42,150.13;1,7,63082,152,157,54.83;2,0,181766,406,106,39.39;2,1,91644,393,172,93.34;2,2,248392,1837,272,126.41;2,3,432164,1121,61,38.41;2,4,12268,137,961,56.24;2,5,58711,606,404,77.57;2,6,588223,708,44,147.38;2,7,65822,94,151,60.45;3,0,98257,179,98,23.01;3,1,55714,182,164,53.75;3,2,142813,772,238,73.61;3,3,228022,702,68,19.93;3,4,6626,52,996,30.69;3,5,32842,251,398,46.56;3,6,388812,456,48,95.92;3,7,45653,109,163,38.53;4,0,98604,227,96,23.57;4,1,54341,157,166,50.66;4,2,170818,1330,227,88.66;4,3,227690,751,68,20.47;4,4,7711,73,960,33.96;4,5,32677,321,379,45.94;4,6,335464,324,44,83.06;4,7,44773,65,170,40.05;5,0,182415,295,94,43.52;5,1,95522,406,167,94.84;5,2,284678,1832,221,141.67;5,3,406059,1115,64,36.57;5,4,10894,97,1030,49.49;5,5,56975,584,,76.88;5,6,625322,565,42,156.97;5,7,65125,155,158,59.69;6,0,176966,359,100,41.26;6,1,84991,271,190,86.55;6,2,258539,1124,265,126.51;6,3,406570,1341,65,34.84;6,4,12502,110,826,58.16;6,5,51912,321,436,74.96;6,6,578941,441,42,136.36;6,7,74278,157,160,65.73;7,0,175030,292,109,37.92;7,1,92781,442,201,90.35;7,2,247163,1185,223,121.68;7,3,379075,1450,66,33.05;7,4,12746,114,980,59.34;7,5,52454,446,410,69.56;7,6,572679,549,45,133.42;7,7,67722,108,143,61.15;8,0,163712,291,104,36.28;8,1,83227,333,202,84.5;8,2,259750,2008,261,133.76;8,3,372879,1412,68,34.1;8,4,11237,144,893,48.79;8,5,51329,415,379,67.58;8,6,559688,424,50,129.69;8,7,76071,166,162,64.58;9,0,162174,306,106,37.01;9,1,95197,488,183,95.26;9,2,273809,1695,248,-130.28;9,3,408539,1319,61,37.01;9,4,12120,113,982,57.17;9,5,53815,503,440,70.78;9,6,665557,847,47,165.87;9,7,68907,136,167,62.47;10,0,111386,247,100,25.93;10,1,58854,279,171,57.63;10,2,141098,605,230,71.05;10,3,238717,668,67,21.36;10,4,7248,64,878,31.9;10,5,33440,211,457,45.26;10,6,340988,430,48,80.23;10,7,40068,77,156,34.34;11,0,104047,259,107,23.39;11,1,49101,189,179,48.86;11,2,159569,1024,257,77.72;11,3,230343,858,56,20.31;11,4,7402,53,1005,33.93;11,5,32672,212,478,43.07;11,6,368653,271,43,89.01;11,7,42726,91,137,37.42;12,0,168828,321,87,39.27;12,1,92895,280,167,92.04;12,1,92895,280,167,92.04;12,2,248611,1607,257,118.16;12,3,380973,925,57,34.52;12,4,11450,108,1002,51.74;12,5,59891,426,421,81.84;12,6,578783,544,42,145.56;12,7,64685,123,165,59.06;13,0,175309,276,87,40.68;13,1,90260,435,174,90.38;13,2,241912,1398,223,115.5;13,3,374624,1169,62,32.72;13,4,12517,158,849,58.54;13,5,50511,468,391,69.3;13,6,656737,513,49,151.05;13,7,66661,144,156,58.01;14,0,192331,404,92,45.76;14,1,89456,378,183,85.85;14,2,272924,1640,266,139.97;14,3,401665,1370,65,36.26;14,4,11170,122,868,50.22;14,5,50322,426,468,67.44;14,6,596060,598,41,144.96;14,7,63564,115,149,55.04;15,0,179434,425,,42.26;15,1,90536,270,166,89.61;15,2,285032,1560,258,145.63;15,3,390152,1284,64,34.75;15,4,12382,98,821,57.32;15,5,51882,466,391,73.08;15,6,564967,678,42,136.31;15,7,64788,163,153,57.16;16,0,164220,323,102,37.12;16,1,96087,462,175,97.57;16,2,241934,1542,253,123.72;16,3,399391,1335,62,34.39;16,4,11261,121,810,52.9;16,5,60295,571,401,86.31;16,6,656110,664,44,165.28;16,7,74697,118,151,63.68;17,0,102212,243,93,23.17;17,1,55936,191,162,53.46;17,2,170185,1293,245,87.47;17,3,227964,671,65,20;17,4,7352,90,831,34.09;17,5,36127,280,399,50.41;17,6,383147,279,47,90.09;17,7,38773,58,136,35.95;18,0,108936,236,109,24.53;18,1,53763,223,203,54.77;18,2,155085,729,230,74.22;18,3,248162,958,68,21.52;18,4,7406,62,994,34.81;18,5,35897,203,470,50.9;18,6,346739,444,43,87.59;18,7,42518,64,148,36.33;19,0,177631,322,103,40.03;19,1,95398,445,183,96.98;19,2,243071,1056,264,115.55;19,3,393441,1198,57,34.86;19,4,13052,139,850,59.49;19,5,57891,517,467,77.24;19,8,588035,737,46,147.03;19,7,68691,172,163,59.41;20,0,170418,420,87,38.19;20,1,87321,408,203,83.17;20,2,282377,1764,225,136.83;20,3,423757,1463,64,36.17;20,4,10839,111,966,50.34;20,5,54691,446,425,75.88;20,6,583390,626,45,146.16;20,7,70342,151,166,61.58;21,0,167836,401,109,39.34;21,1,98614,338,170,100.65;21,2,285654,2826,335,141.86;21,3,420109,1350,66,38;21,4,11499,88,901,50.16;21,5,52066,387,464,72.87;21,6,650802,790,44,152.15;21,7,69024,144,152,58.19;22,0,173861,299,87,37.71;22,1,93051,427,165,94.87;22,2,234474,2833,419,120.06;22,3,429304,1228,60,37.04;22,4,10968,140,1004,47.49;22,5,53401,538,464,70.73;22,6,677548,676,46,157.71;22,7,66913,132,164,57.1;23,0,188534,474,95,40.84;23,1,90938,382,165,85.36;23,2,234722,2994,598,115.4;23,3,389397,1367,61,33.28;23,4,12116,110,841,55.52;23,5,52628,472,390,72.94;23,6,599343,596,43,142.02;23,7,75152,139,141,64.23;24,0,103173,155,97,23.35;24,1,58266,298,184,55.85;24,2,153958,2104,765,77.93;24,3,221818,727,59,19.32;24,4,7651,57,993,34.98;24,5,33736,194,389,46.77;24,6,389004,475,48,93.67;24,7,43113,93,147,39.86;25,0,112974,238,97,26.19;25,1,49761,245,177,47.84;25,2,143164,2725,713,69.69;25,3,246455,654,61,21.07;25,4,7694,79,1032,34.74;25,5,30133,183,481,42.14;25,6,365475,415,42,89.02;26,2,243577,5558,1019,127.79;26,0,189766,466,108,44.62;26,1,94312,306,182,96.29;25,7,43261,109,141,39.57;26,3,364390,998,65,31.94;26,4,12012,139,872,54.02;26,5,55187,546,451,74.52;26,6,562727,478,52,140.45;26,7,71946,127,168,64.31;27,0,196672,506,87,45.53;27,1,89670,366,180,90.62;27,2,250641,7811,1102,130.6;27,3,373646,1273,58,32.54;27,4,12141,102,993,54.25;27,5,60240,412,476,86.71;27,6,638611,716,47,155.68;27,7,76406,115,171,67.46;28,0,189361,371,95,43.94;28,1,83971,320,185,83.51;28,2,259247,5561,1171,126.4;28,3,392835,1311,59,35.35;28,4,12369,96,864,58.08;28,5,56050,541,399,80.86;28,6,642678,612,42,154.38;28,7,71468,183,139,61.02;29,0,180246,365,90,39.38;29,1,94708,303,204,88.53;29,2,237156,8486,1252,117.58;29,3,427513,1533,62,38.06;29,4,11592,90,973,51.15;29,5,56828,355,453,79.93;29,6,677267,807,41,158.27;29,7,66091,167,148,59.96;30,0,177806,439,86,41.6;30,1,87903,440,186,86.51;30,2,276439,9911,1389,132.04;30,3,374486,828,66,33.54;30,4,10844,111,1022,49;30,5,56335,435,431,77.25;30,6,645155,604,49,160.07;30,7,64199,116,170,58.98";
+const MON=d=>'Oct '+d;
+const num=v=>Math.round(v).toLocaleString('en-US');
+const cpt=v=>v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(v>=1e5?0:1)+'k':String(Math.round(v));
+const usd=v=>(v<0?'−$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fm=(m,v,c)=>v==null?'—':m==='req'?(c?cpt(v):num(v)):m==='err'?v.toFixed(2)+'%':m==='p95'?num(v)+' ms':(c?'$'+cpt(v):usd(v));
+const pad=d=>String(d).padStart(2,'0');
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+class Component extends DCLogic {
+constructor(...a){super(...a);this.state={svc:'all',q:'',from:1,to:30,metric:'req',sortK:'err',sortD:-1,hover:null,dq:false,theme:null};}
+clean(){
+if(this._c)return this._c;
+const rows=RAW.split(';').map(l=>{const a=l.split(',');return{d:+a[0],si:+a[1],req:+a[2],err:+a[3],p95:a[4]===''?null:+a[4],cost:+a[5]};});
+const by={},issues=[],notes=SV.map(()=>[]);let used=0;
+const same=(a,b)=>a.req===b.req&&a.err===b.err&&a.p95===b.p95&&a.cost===b.cost;
+const put=(r,s,alias)=>{
+by[r.d]=by[r.d]||{};const ex=by[r.d][s];
+if(!ex){by[r.d][s]=r;used++;return;}
+if(same(ex,r)){issues.push({dot:'d1',title:'Duplicate row · '+SV[s]+' · '+MON(r.d),detail:'Appears twice with identical values. Counted once.'});notes[s].push('1 duplicate removed');return;}
+let hint='';const cand=SV.map((n,i)=>i).filter(i=>i!==s&&!(by[r.d][i]));
+if(alias){const med=i=>{const x=rows.filter(q=>q.si===i).map(q=>q.req).sort((a,b)=>a-b);return x[x.length>>1];};
+const miss=[];for(let i=0;i<8;i++){if(!rows.some(q=>q.si===i&&q.d===r.d)&&i!==s)miss.push(i);}
+const m=miss.find(i=>Math.abs(r.req/med(i)-1)<0.25);if(m!=null)hint=' Its volume ('+num(r.req)+' req) and latency ('+r.p95+' ms) look like '+SV[m]+', which has no row for '+MON(r.d)+'. Not reassigned; treated as unknown.';}
+issues.push({dot:'d1',title:'Conflicting rows · '+SV[s]+' · '+MON(r.d),detail:(alias?'A row labelled “Payments-API” ':'A second row ')+'disagrees with the main one ('+num(r.req)+' vs '+num(ex.req)+' requests, '+r.p95+' vs '+ex.p95+' ms). Kept the lowercase “'+SV[s]+'” row, excluded the other.'+hint});
+notes[s].push('1 conflicting row excluded');};
+rows.filter(r=>r.si<8).forEach(r=>put(r,r.si,false));
+const al=rows.filter(r=>r.si===8);
+al.forEach(r=>put(r,1,true));
+if(al.length)issues.push({dot:'d0',title:'Name variant · “Payments-API”',detail:al.length+' row uses different casing from “payments-api”. Treated as a spelling variant of the same service, not a ninth service.'});
+const miss95=[];
+for(let d=1;d<=30;d++){const day=by[d]||{};for(let s=0;s<8;s++){const r=day[s];if(!r)continue;
+if(r.p95==null){miss95.push(SV[s]+' · '+MON(d));notes[s].push('p95 missing '+MON(d));}
+if(r.cost<=0){const typ=avg(Object.keys(by).map(k=>by[k][s]).filter(x=>x&&x.cost>0).map(x=>x.cost));issues.push({dot:'d2',title:'Invalid cost · '+SV[s]+' · '+MON(d),detail:'Reports '+usd(r.cost)+' (a typical day is about '+usd(typ)+'). Cost excluded for that day, so cost totals are understated by roughly one day of spend. Requests, errors and latency still count.'});notes[s].push('cost excluded '+MON(d));r.cost=null;}}}
+if(miss95.length)issues.push({dot:'d1',title:'Missing p95 · '+miss95.length+' rows',detail:miss95.join(', ')+'. Left blank (not zero); excluded from latency averages. Requests, errors and cost still count.'});
+for(let s=0;s<8;s++){const m=[];for(let d=1;d<=30;d++)if(!(by[d]&&by[d][s]))m.push(d);
+if(m.length){issues.push({dot:'d1',title:'Missing day · '+SV[s]+' · '+m.map(MON).join(', '),detail:SV[s]+' has '+(30-m.length)+' of 30 days. Not filled in or interpolated; its totals cover '+(30-m.length)+' days.'});notes[s].push(m.length+' missing day'+(m.length>1?'s':''));}}
+const order={d2:0,d1:1,d0:2};issues.sort((a,b)=>order[a.dot]-order[b.dot]);
+return this._c={by,issues,notes,raw:rows.length,used};}
+agg(l){let req=0,err=0,cost=0,costN=0,pw=0,pr=0;l.forEach(r=>{req+=r.req;err+=r.err;if(r.cost!=null){cost+=r.cost;costN++;}if(r.p95!=null){pw+=r.p95*r.req;pr+=r.req;}});return{req,err,cost,costN,n:l.length,p95:pr?pw/pr:null,rate:req?err/req*100:0};}
+rowsFor(svs,a,b){const o=[];for(let d=a;d<=b;d++){const day=this.clean().by[d]||{};svs.forEach(s=>{if(day[s])o.push(day[s]);});}return o;}
+stat(s,from,to){
+const all=this.rowsFor([s],from,to),A=this.agg(all);A.p95m=avg(all.filter(r=>r.p95!=null).map(r=>r.p95));
+if(to-from+1>=14){const bs=this.rowsFor([s],from,to-7),ls=this.rowsFor([s],to-6,to),B=this.agg(bs),L=this.agg(ls);
+const pm=a=>avg(a.filter(r=>r.p95!=null).map(r=>r.p95));
+const c={eB:B.rate,eL:L.rate,pB:pm(bs),pL:pm(ls),qB:B.req/(B.n||1),qL:L.req/(L.n||1)};
+c.er=c.eL/(c.eB||1);c.pr=(c.pL||0)/(c.pB||1);
+c.eHot=c.er>=1.5&&c.eL-c.eB>=0.3;c.pHot=c.pr>=1.3&&c.pL-c.pB>=50;c.flag=c.eHot||c.pHot;c.sev=c.eHot&&c.pHot?2:1;A.cmp=c;}
+return A;}
+nice(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;}
+pd(v){if(!v||v.slice(0,7)!=='2026-10')return null;return Math.min(30,Math.max(1,+v.slice(8,10)));}
+renderVals(){
+const C=this.clean(),S=this.state,th=S.theme||this.props.theme||'dark',from=S.from,to=S.to,len=to-from+1;
+const q=S.q.trim().toLowerCase();
+const svs=SV.map((n,i)=>i).filter(i=>(S.svc==='all'||SV[i]===S.svc)&&SV[i].includes(q));
+const days=[];for(let d=from;d<=to;d++)days.push(d);
+const set=o=>()=>this.setState(o);
+// KPIs
+const dayAgg=days.map(d=>{const a=this.agg(svs.map(s=>(C.by[d]||{})[s]).filter(Boolean));a.d=d;return a;});
+const tot=this.agg(this.rowsFor(svs,from,to));
+let L=null,P=null;if(len>=14){L=this.agg(this.rowsFor(svs,to-6,to));P=this.agg(this.rowsFor(svs,to-13,to-7));}
+const sg=x=>(x>=0?'▲ +':'▼ ')+x.toFixed(1)+'%';
+const bars=(vals)=>{const mx=Math.max(1e-9,...vals.filter(v=>v!=null)),w=120/vals.length;return vals.map((v,i)=>{const h=v==null?0:Math.max(1,v/mx*26);return{x:(i*w).toFixed(1),w:Math.max(1,w-1.2).toFixed(1),y:(26-h).toFixed(1),h:h.toFixed(1)};});};
+const none='Select ≥ 14 days for 7-day trend';
+const rq=L&&P&&P.n?((L.req/L.n)/(P.req/P.n)-1)*100:null;
+const re=L&&P&&P.rate?(L.rate/P.rate-1)*100:null;
+const rc=L&&P&&L.costN&&P.costN?((L.cost/L.costN)/(P.cost/P.costN)-1)*100:null;
+const kpis=[
+{label:'Total requests',value:num(tot.req),bars:bars(dayAgg.map(a=>a.n?a.req:null)),trend:rq==null?none:sg(rq)+' vs prior 7d',cls:'t0'},
+{label:'Overall error rate',value:tot.rate.toFixed(2)+'%',bars:bars(dayAgg.map(a=>a.n?a.rate:null)),trend:re==null?none:sg(re)+' vs prior 7d · '+L.rate.toFixed(2)+'% now',cls:re!=null&&re>=25?'t2':re!=null&&re>=10?'t1':'t0'},
+{label:'Infrastructure cost',value:usd(tot.cost),bars:bars(dayAgg.map(a=>a.costN?a.cost:null)),trend:rc==null?none:sg(rc)+' vs prior 7d · per service-day',cls:rc!=null&&rc>=15?'t1':'t0'}];
+// insights (all services, selected range)
+const ins=[];
+if(len>=14){SV.forEach((n,s)=>{const st=this.stat(s,from,to),c=st.cmp;if(!c||!c.flag)return;
+const on=fn=>{for(let d=Math.max(from,to-9);d<=to;d++){const r=(C.by[d]||{})[s];if(r&&fn(r))return d;}return null;};
+const pOn=c.pB?on(r=>r.p95!=null&&r.p95>1.5*c.pB):null,eOn=on(r=>r.req&&r.err/r.req*100>2*c.eB);
+const last=this.rowsFor([s],to-2,to).pop(),parts=[];
+if(pOn)parts.push('Latency passed 1.5× baseline on '+MON(pOn));
+if(eOn)parts.push('error rate passed 2× on '+MON(eOn));
+const flat=Math.abs(c.qL/c.qB-1)<0.15;
+const text=(parts.length?parts.join('; ')+'. ':'')+(flat?'Traffic is flat ('+num(c.qB)+' → '+num(c.qL)+' req/day), so load does not explain it. ':'Traffic also moved '+((c.qL/c.qB-1)*100).toFixed(0)+'% ('+num(c.qB)+' → '+num(c.qL)+' req/day). ')+'Latest day: '+(last.p95!=null?num(last.p95)+' ms, ':'')+(last.err/last.req*100).toFixed(2)+'% errors.';
+const since=Math.min(pOn||99,eOn||99);
+ins.push({sev:c.sev,pr:c.pr,name:n,region:RG[s],dot:c.sev===2?'d2':'d1',dotTxt:c.sev===2?'t2':'t1',since:since<99?'Degrading since '+MON(since):'Degrading · last 7 days',
+eTxt:c.eB.toFixed(2)+'% → '+c.eL.toFixed(2)+'%',eX:'×'+c.er.toFixed(1)+' vs baseline',eCls:c.eHot?'t2':'t0',
+pTxt:c.pB?num(c.pB)+' → '+num(c.pL)+' ms':'—',pX:'×'+c.pr.toFixed(1)+' vs baseline',pCls:c.pHot?'t2':'t0',text,inspect:set({svc:n,q:''})});});}
+ins.sort((a,b)=>b.sev-a.sev||b.pr-a.pr);
+// chart
+const M=S.metric,gv={req:a=>a.n?a.req:null,err:a=>a.n?a.rate:null,p95:a=>a.p95,cost:a=>a.costN?a.cost:null}[M];
+const vals=dayAgg.map(gv),nz=vals.filter(v=>v!=null),mx=nz.length?Math.max(...nz):0,nm=this.nice(mx*1.04);
+const W=1000,H=240,slot=W/len,bw=Math.max(2,slot*0.6),sorted=nz.slice().sort((a,b)=>a-b),med=sorted.length?sorted[sorted.length>>1]:0;
+const hot=M==='err'||M==='p95';
+const cbars=[];vals.forEach((v,i)=>{if(v==null)return;const h=Math.max(0,v/nm*H);cbars.push({x:(i*slot+(slot-bw)/2).toFixed(1),y:(H-h).toFixed(1),w:bw.toFixed(1),h:h.toFixed(1),cls:'b'+(hot?(v>2.5*med?2:v>1.5*med?1:0):0)});});
+const ticks=[0,.25,.5,.75,1].map(t=>({y:(H-t*H).toFixed(1),top:'calc('+(100-t*100)+'% - 7px)',label:fm(M,t*nm,true)}));
+const mean=M==='err'?tot.rate:avg(nz),peakI=vals.indexOf(mx);
+const ml={req:'Request volume',err:'Error rate',p95:'Response time (p95)',cost:'Infrastructure cost'};
+const hd=S.hover!=null&&S.hover>=from&&S.hover<=to?S.hover:null;
+let hv={};if(hd!=null){const a=dayAgg[hd-from],pc=(hd-from+.5)/len*100;
+const rowsT=[['req','Requests'],['err','Error rate'],['p95','p95 (req-weighted)'],['cost','Cost']].map(([k,l])=>{const g={req:a.n?a.req:null,err:a.n?a.rate:null,p95:a.p95,cost:a.costN?a.cost:null}[k];return{k:l,v:fm(k,g),cls:k===M?'t0':'t0'};});
+hv={left:pc+'%',tipLeft:Math.min(88,Math.max(12,pc))+'%',date:'Oct '+hd+', 2026',rows:rowsT};}
+const xl=[0,1,2,3,4].map(i=>MON(from+Math.round(i*(len-1)/4)));
+// table
+const key={name:r=>r.name,region:r=>r.region,req:r=>r.reqN,err:r=>r.errN,p95:r=>r.p95N,cost:r=>r.costN,trend:r=>r.score};
+const trs=svs.map(s=>{const st=this.stat(s,from,to),c=st.cmp,vs=days.map(d=>{const r=(C.by[d]||{})[s];return r?r.p95:null;});
+const v=vs.filter(x=>x!=null);let p='';if(v.length>1){const mn=Math.min(...v),mxx=Math.max(...v),n=vs.length;vs.forEach((x,i)=>{if(x==null)return;p+=(p?'L':'M')+(i/(n-1)*80).toFixed(1)+' '+(18-(x-mn)/((mxx-mn)||1)*16).toFixed(1);});}
+let trend='—',lvl=0,score=0;
+if(c){score=Math.max(c.er,c.pr||0);if(c.flag){lvl=c.sev;trend=(c.pHot?'p95 ×'+c.pr.toFixed(1):'')+(c.pHot&&c.eHot?' · ':'')+(c.eHot?'err ×'+c.er.toFixed(1):'');}else if(c.er<0.85&&c.pr<0.85)trend='Improving';else trend='Stable';}
+return{name:SV[s],region:RG[s],reqN:st.req,errN:st.rate,p95N:st.p95m==null?-1:st.p95m,costN:st.cost,score,note:C.notes[s].join(' · '),
+req:num(st.req),err:st.rate.toFixed(2)+'%',p95:fm('p95',st.p95m),cost:usd(st.cost),spark:p,spCls:'sp'+lvl,trend,tCls:'t'+lvl,eCls:c&&c.eHot?'t2':'',pCls:c&&c.pHot?'t2':''};});
+const sk=key[S.sortK];trs.sort((a,b)=>{const x=sk(a),y=sk(b);return(typeof x==='string'?x.localeCompare(y):x-y)*S.sortD;});
+const sort=k=>()=>this.setState({sortK:k,sortD:S.sortK===k?-S.sortD:(k==='name'||k==='region'?1:-1)});
+const ar=k=>S.sortK===k?(S.sortD>0?'↑':'↓'):'';
+const exc=C.issues.length;
+return{themeClass:th,isDark:th==='dark',isLight:th==='light',themeLabel:th==='dark'?'Light mode':'Dark mode',toggleTheme:()=>this.setState({theme:th==='dark'?'light':'dark'}),
+svc:S.svc,q:S.q,fromVal:'2026-10-'+pad(from),toVal:'2026-10-'+pad(to),
+setSvc:e=>this.setState({svc:e.target.value}),setQ:e=>this.setState({q:e.target.value}),
+setFrom:e=>{const d=this.pd(e.target.value);if(d!=null)this.setState({from:d,to:Math.max(S.to,d)});},
+setTo:e=>{const d=this.pd(e.target.value);if(d!=null)this.setState({to:d,from:Math.min(S.from,d)});},
+reset:set({svc:'all',q:'',from:1,to:30,hover:null}),
+scopeText:svs.length+' of 8 services · '+len+' days',
+kpis,insCount:ins.length+(ins.length===1?' service':' services'),
+insNote:len>=14?'Last 7 days vs baseline ('+MON(from)+' – '+MON(to-7)+')':'',noIns:ins.length===0,
+noInsText:len>=14?'No service is degrading in this range: error rate and p95 are within normal bounds of their baselines.':'Select at least 14 days to compare the last 7 days with a baseline.',insights:ins,
+metrics:['req','err','p95','cost'].map(k=>({label:ml[k],cls:k===M?'on':'',pick:set({metric:k})})),
+chartSummary:nz.length?'avg '+fm(M,mean,true)+' · peak '+fm(M,mx,true)+' on '+MON(days[peakI])+(M==='p95'&&svs.length>1?' · request-weighted':''):'No data',
+ticks,bars:cbars,hasAvg:nz.length>0,avgY:mean==null?0:(H-mean/nm*H).toFixed(1),
+cols:days.map(d=>({enter:set({hover:d})})),leave:set({hover:null}),hasHover:hd!=null,hv,xl,
+tblNote:'Range '+MON(from)+' – '+MON(to)+' · avg p95 = mean of daily p95',rows:trs,noRows:trs.length===0,
+sName:sort('name'),sRegion:sort('region'),sReq:sort('req'),sErr:sort('err'),sP95:sort('p95'),sCost:sort('cost'),sTrend:sort('trend'),
+aName:ar('name'),aRegion:ar('region'),aReq:ar('req'),aErr:ar('err'),aP95:ar('p95'),aCost:ar('cost'),aTrend:ar('trend'),
+dqSummary:C.raw+' rows read · '+C.used+' used · '+exc+' issues found (duplicate, conflict, invalid cost, missing p95, missing day)',
+dqOpen:S.dq,dqToggle:S.dq?'−':'+',toggleDq:set({dq:!S.dq}),issues:C.issues};}
+}
+</script>
+</body>
+</html>
