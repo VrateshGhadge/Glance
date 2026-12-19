@@ -2,8 +2,8 @@ import express from "express";
 import { createApiRouter } from "./routes/api.ts";
 import { loadServiceUsage } from "./services/service-usage.ts";
 
-const host = "127.0.0.1";
-const port = 3001;
+const host = process.env.PORT ? "0.0.0.0" : "127.0.0.1";
+const port = Number(process.env.PORT ?? 3001);
 const app = express();
 
 const dataset = await loadServiceUsage();
