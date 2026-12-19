@@ -47,6 +47,18 @@ describe("dashboard", () => {
     expect(buildDashboard(dataset, { startDate: "2026-11-01" }).selectedDateRange).toBeNull();
   });
 
+  it("returns an empty dashboard when there are no source rows", () => {
+    expect(buildDashboard(processServiceUsage([]), {})).toMatchObject({
+      datasetDateRange: null,
+      selectedDateRange: null,
+      overview: { recordCount: 0, totalRequests: 0, errorRatePercent: null },
+      services: [],
+      dailySeries: [],
+      serviceDailySeries: [],
+      insights: [],
+    });
+  });
+
   it.each([
     { startDate: "2026-02-30" },
     { startDate: "2026-10-30", endDate: "2026-10-01" },
@@ -76,6 +88,13 @@ describe("insight guardrails", () => {
     })).filter((_, index) => index !== missing);
     return buildDashboard(processServiceUsage(rows), {}).insights;
   }
+
+  it("detects worsening errors and latency for an arbitrary service", () => {
+    expect(compareWeeks({}, { errors: 30, p95_ms: 150 })).toMatchObject([
+      { service: "example", metric: "error_rate", previousValue: 1, currentValue: 3, percentageChange: 200 },
+      { service: "example", metric: "average_daily_p95_latency", previousValue: 100, currentValue: 150, percentageChange: 50 },
+    ]);
+  });
 
   it("alerts on meaningful cost growth even when error rate and latency are steady", () => {
     expect(compareWeeks({}, { cost_usd: 20 })).toMatchObject([

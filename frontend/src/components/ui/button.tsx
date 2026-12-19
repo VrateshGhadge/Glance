@@ -1,4 +1,3 @@
-import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/utils";
@@ -15,8 +14,7 @@ const buttonVariants = cva("inline-flex cursor-pointer items-center justify-cent
 });
 
 export function Button({
-  asChild = false, className, type = "button", variant, ...props
-}: ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
-  const Component = asChild ? Slot : "button";
-  return <Component data-slot="button" type={asChild ? undefined : type} className={cn(buttonVariants({ variant }), className)} {...props} />;
+  className, type = "button", variant, ...props
+}: ComponentProps<"button"> & VariantProps<typeof buttonVariants>) {
+  return <button data-slot="button" type={type} className={cn(buttonVariants({ variant }), className)} {...props} />;
 }

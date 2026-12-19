@@ -59,6 +59,15 @@ describe("service usage", () => {
     expect(days[24]).toMatchObject({ date: "2026-10-25", recordCount: 8, totalRequests: 998_917 });
   });
 
+  it("counts a duplicate once and retains the same metrics on another date", () => {
+    const result = processServiceUsage([sample, { ...sample }, { ...sample, date: "2026-10-02" }]);
+    expect(result.records.map(({ date }) => date)).toEqual(["2026-10-01", "2026-10-02"]);
+    expect(result.excludedRecords).toEqual([
+      { row: 2, record: sample, reason: "exact_duplicate", duplicateOfRow: 1 },
+    ]);
+    expect(summarizeUsage(result.records)).toMatchObject({ totalRequests: 200, totalErrors: 20, totalRecordedCostUsd: 12 });
+  });
+
   it("prefers a consistent canonical record and leaves unresolved conflicts missing", () => {
     const result = processServiceUsage([
       { ...sample, service: "Payments-API", requests: 900 },
@@ -85,14 +94,11 @@ describe("service usage", () => {
     ]);
   });
 
-  it("preserves validation issues and keeps otherwise valid observations with missing metrics", () => {
-    const { p95_ms: _p95, ...withoutLatency } = sample;
+  it("preserves the field-level reason for invalid records", () => {
     const result = processServiceUsage([
       { ...sample, date: "2026-02-30" },
       { ...sample, errors: 101 },
       { ...sample, requests: "100" },
-      { ...withoutLatency, cost_usd: -2 },
-      { ...sample, date: "2026-10-02", requests: 900, errors: 9, p95_ms: 0, cost_usd: 0 },
     ]);
 
     expect(result.excludedRecords).toMatchObject([
@@ -100,10 +106,40 @@ describe("service usage", () => {
       { row: 2, reason: "invalid_record", issues: [{ path: "errors" }] },
       { row: 3, reason: "invalid_record", issues: [{ path: "requests" }] },
     ]);
+    expect(result.records).toEqual([]);
+  });
+
+  it("leaves missing latency and invalid cost unavailable but still counts traffic", () => {
+    const { p95_ms: _p95, ...withoutLatency } = sample;
+    const result = processServiceUsage([
+      { ...withoutLatency, cost_usd: -2 },
+      { ...sample, date: "2026-10-02", p95_ms: 0, cost_usd: 0 },
+    ]);
+
+    expect(result.excludedRecords).toEqual([]);
+    expect(result.records[0]).toMatchObject({ p95_ms: null, cost_usd: null, requests: 100, errors: 10 });
+    expect(result.warnings).toMatchObject([
+      { row: 1, code: "missing_p95" },
+      { row: 1, code: "negative_cost", reportedCostUsd: -2 },
+    ]);
     expect(summarizeUsage(result.records)).toEqual({
-      recordCount: 2, totalRequests: 1_000, totalErrors: 19, errorRatePercent: 1.9,
+      recordCount: 2, totalRequests: 200, totalErrors: 20, errorRatePercent: 10,
       totalRecordedCostUsd: 0, recordedCostCount: 1, averageDailyP95Ms: 0, dailyP95Count: 1,
     });
+  });
+
+  it("weights error rates by request volume across days and across services", () => {
+    const highVolume = { ...sample, requests: 900, errors: 9 };
+    const { records } = processServiceUsage([
+      sample,
+      { ...highVolume, date: "2026-10-02" },
+      { ...highVolume, service: "ledger" },
+    ]);
+
+    expect(summarizeByDay(records)[0]).toMatchObject({ totalRequests: 1_000, totalErrors: 19, errorRatePercent: 1.9 });
+    expect(summarizeByService(records).find(({ service }) => service === sample.service))
+      .toMatchObject({ totalRequests: 1_000, totalErrors: 19, errorRatePercent: 1.9 });
+    expect(summarizeUsage(records).errorRatePercent).toBeCloseTo((28 / 1_900) * 100, 10);
   });
 
   it("handles empty input and reports rates as unknown when no requests were recorded", () => {

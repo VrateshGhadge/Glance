@@ -7,7 +7,7 @@ Glance is a 60-minute full-stack take-home. An operations lead has ten minutes e
 - Core deliverable: a small usage API, a page that displays its data, two or three metrics that support an operational decision, and a service filter.
 - Optional stretches: date range and search, an insight that surfaces a change such as a degrading service, and a data-handling test. Favor the core workflow within the timebox.
 - The final submission should run with one command after dependency installation. Before publishing, verify the application and document the data handling, any incomplete work, and one thing you would change. The submission brief calls for a public Git repository free of secrets and employer code.
-- Part 1 establishes the scaffold, development startup, and raw record contract. Part 2 adds data validation, cleanup, quality reporting, and aggregation. Part 3 exposes the dashboard API and operational insights. Part 4 renders the finalized dashboard design with live API data.
+- Part 1 establishes the scaffold, development startup, and raw record contract. Part 2 adds data validation, cleanup, quality reporting, and aggregation. Part 3 exposes the dashboard API and operational insights. Part 4 renders the finalized dashboard design with live API data. The final pass verifies the submission and documents its limits.
 
 ## Project structure and commands
 
@@ -18,7 +18,7 @@ Glance is a 60-minute full-stack take-home. An operations lead has ten minutes e
 - `npm run dev:frontend` and `npm run dev:backend` run the servers separately. `npm run typecheck` checks both apps, shared types, and backend tests. `npm run build` also builds the frontend. `npm test` runs the backend Vitest suite.
 - Add frontend components, hooks, and utilities under `frontend/src/components/`, `frontend/src/hooks/`, and `frontend/src/lib/` as they are needed. Add backend routes, data handling, and Zod schemas under `backend/src/routes/`, `backend/src/services/`, and `backend/src/schemas/`. Put data-handling tests in `backend/tests/`.
 - Keep the checked-in JSON as the data source. Keep infrastructure and dependencies small. Avoid databases, authentication, and AI integrations.
-- Use `design/Main.dc.html` as the frontend reference. It shows the layout, typography, controls, and chart treatments. Its embedded data and logic belong to the mockup. Use the source JSON for implementation. The frontend reuses the mockup’s Inter and JetBrains Mono fonts and theme icons. Tailwind, shadcn/ui controls, and Recharts implement the interface.
+- Use `design/Main.dc.html` as the frontend reference. It shows the layout, typography, controls, and chart treatments. Its embedded data and logic belong to the mockup. Use the source JSON for implementation. The frontend reuses the mockup’s Inter and JetBrains Mono fonts. Tailwind, shadcn/ui controls, and Recharts implement the interface.
 
 ## Source data audit
 
